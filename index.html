@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Nextlix</title>
+
+<style>
+body{
+font-family:Arial;
+background:#111;
+color:white;
+padding:20px;
+}
+
+.card{
+background:#222;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+}
+
+h2{
+color:#00ff99;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎬 Nextlix</h1>
+
+<div id="videos"></div>
+
+<script>
+
+fetch("http://localhost:3000/videos")
+.then(r=>r.json())
+.then(data=>{
+
+let html="";
+
+data.forEach(video=>{
+
+html+=`
+<div class="card">
+<h2>${video.title}</h2>
+<p>${video.category}</p>
+</div>
+`;
+
+});
+
+document.getElementById("videos").innerHTML=html;
+
+});
+
+</script>
+
+</body>
+</html>
